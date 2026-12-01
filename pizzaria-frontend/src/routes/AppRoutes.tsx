@@ -13,6 +13,7 @@ import MenuListagemPedidosAdmin from "../pages/menuAdmin/pedidos/index.tsx";
 import MenuPedidos from "../pages/menu/pedidos/index.tsx";
 import MenuCheckout from "../pages/menu/checkout/index.tsx";
 import MenuConfirmacao from "../pages/menu/TelaConfirmacaoPagamento/index.tsx"
+import MenuEntrega from "../pages/menu/entrega/index.tsx"
 export const AppRoutes = () => {
     return (
         <Routes>
@@ -28,6 +29,7 @@ export const AppRoutes = () => {
                 <Route path="/pedidos" element={<MenuPedidos/>}/>
                 <Route path="/checkout/:id" element={<MenuCheckout/>}/>
                 <Route path="/pedido/confirmado/:id" element={<MenuConfirmacao/>}/>
+                <Route path="/entrega/:id" element={<MenuEntrega />} />
             </Route>
 
             <Route element={<RotaProtegida roleNecessaria="ROLE_ADMIN"/>}>

@@ -11,19 +11,11 @@ import org.springframework.http.ResponseEntity;
 import projeto.microservices.pedidos.client.ClienteClient;
 import projeto.microservices.pedidos.client.enums.UsuarioRole;
 import projeto.microservices.pedidos.client.representation.ClienteRepresentation;
-import projeto.microservices.pedidos.controller.dto.IngredienteDTO;
-import projeto.microservices.pedidos.controller.dto.ItemPedidoDTO;
-import projeto.microservices.pedidos.controller.dto.PedidoDTO;
-import projeto.microservices.pedidos.controller.dto.PizzaDTO;
+import projeto.microservices.pedidos.controller.dto.*;
+import projeto.microservices.pedidos.controller.mapper.EntregaMapper;
 import projeto.microservices.pedidos.controller.mapper.ItemPedidoMapper;
-import projeto.microservices.pedidos.model.IngredientePizza;
-import projeto.microservices.pedidos.model.ItemPedido;
-import projeto.microservices.pedidos.model.Pedido;
-import projeto.microservices.pedidos.model.Pizza;
-import projeto.microservices.pedidos.model.enums.StatusPedido;
-import projeto.microservices.pedidos.model.enums.TamanhoPizza;
-import projeto.microservices.pedidos.model.enums.TipoProduto;
-import projeto.microservices.pedidos.model.enums.UnidadeMedida;
+import projeto.microservices.pedidos.model.*;
+import projeto.microservices.pedidos.model.enums.*;
 import projeto.microservices.pedidos.publisher.PedidoPublisher;
 import projeto.microservices.pedidos.repository.PedidoRepository;
 
@@ -62,11 +54,28 @@ public class PedidoServiceTest {
 
     @Mock
     private ItemPedidoMapper itemPedidoMapper;
+    @Mock
+    private EntregaMapper entregaMapper;
+    @Mock
+    private AtualizarEntregaPedidoDTO entregaPedidoDTO;
+    private Entrega entrega;
     @BeforeEach
     void setup() {
         clienteRepresentation = new ClienteRepresentation("Renato", "1644123312", "4613123", "id", UsuarioRole.CLIENTE);
         clienteResponse = ResponseEntity.ok(clienteRepresentation);
-
+        entregaPedidoDTO = new AtualizarEntregaPedidoDTO(
+                "ENTREGA",
+                "14020-260",
+                "Rua Visconde de Inhaúma",
+                "487",
+                "Apto 21, Bloco C",
+                "",
+                "Centro",
+                "Ribeirão Preto",
+                "SP",
+                "São Paulo",
+                "Sudeste"
+        );
         PizzaDTO pizzaDTO = new PizzaDTO(
                 "idpizza", "Frango com Catupiry", BigDecimal.valueOf(49.9), TamanhoPizza.GIGANTE,
                 List.of(new IngredienteDTO(UUID.randomUUID().toString(), "Mussarela", 250, "GRAMAS")));
@@ -88,7 +97,20 @@ public class PedidoServiceTest {
         pedido.setStatusPedido(StatusPedido.PENDENTE);
         pedido.setTotal(BigDecimal.valueOf(49.9));
         pedido.setItens(List.of(itemPedido));
+
         pedidos = List.of(pedido);
+        entrega = new Entrega(
+                "14020-260",
+                "Rua Visconde de Inhaúma",
+                "487",
+                "Apto 21, Bloco C",
+                "",
+                "Centro",
+                "Ribeirão Preto",
+                "SP",
+                "São Paulo",
+                "Sudeste"
+        );
     }
 
     @Nested
@@ -160,6 +182,30 @@ public class PedidoServiceTest {
             when(pedidoRepository.findById("id")).thenReturn(Optional.of(pedido));
             Pedido resultado = pedidoService.atualizarStatusDoPedido("id", StatusPedido.PREPARANDO_ENVIO);
             assertEquals(StatusPedido.PREPARANDO_ENVIO,resultado.getStatusPedido());
+        }
+
+        @Test
+        @DisplayName("Deve atualizar o local de entrega do pedido")
+        public void deveAtualizarOLocalDeEntregaDoPedido()
+        {
+            when(pedidoRepository.save(pedido)).thenReturn(pedido);
+            when(pedidoRepository.findById("id")).thenReturn(Optional.of(pedido));
+            pedido.setTipoEntrega(TipoEntrega.ENTREGA);
+            pedido.setEntrega(entrega);
+            Pedido resultado = pedidoService.atualizarEntregaDoPedido("id",entregaPedidoDTO);
+            assertEquals(pedido,resultado);
+        }
+
+        @Test
+        @DisplayName("Deve atualizar o local de entrega para retirada do pedido")
+        public void deveAtualizarComoRetiradaDoPedido()
+        {
+            when(pedidoRepository.save(pedido)).thenReturn(pedido);
+            when(pedidoRepository.findById("id")).thenReturn(Optional.of(pedido));
+            pedido.setEntrega(entrega);
+            pedido.setTipoEntrega(TipoEntrega.ENTREGA);
+            Pedido resultado = pedidoService.atualizarEntregaDoPedido("id",entregaPedidoDTO);
+            assertEquals(pedido,resultado);
         }
     }
 

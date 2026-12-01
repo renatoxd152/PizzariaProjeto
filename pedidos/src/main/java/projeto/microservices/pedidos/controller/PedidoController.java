@@ -11,8 +11,10 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import projeto.microservices.pedidos.controller.dto.AtualizarEntregaPedidoDTO;
 import projeto.microservices.pedidos.controller.dto.AtualizarStatusPedidoDTO;
 import projeto.microservices.pedidos.controller.dto.PedidoDTO;
+import projeto.microservices.pedidos.controller.mapper.EntregaMapper;
 import projeto.microservices.pedidos.model.Pedido;
 import projeto.microservices.pedidos.service.PedidoService;
 
@@ -25,7 +27,6 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class PedidoController {
     private final PedidoService pedidoService;
-
     @Operation(summary = "Cadastrar pedido")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Pedido criado com sucesso"),
@@ -64,5 +65,13 @@ public class PedidoController {
     {
         log.info("O status do pedido {} foi alterado para {}", id, dto.statusPedido());
         return ResponseEntity.ok(pedidoService.atualizarStatusDoPedido(id, dto.statusPedido()));
+    }
+
+    @Operation(summary = "Atualizar entrega do pedido por ID")
+    @PatchMapping("entrega/{id}")
+    public ResponseEntity<Pedido> atualizarEntregaDoPedidoPorId(@PathVariable String id, @RequestBody AtualizarEntregaPedidoDTO dto)
+    {
+        log.info("A entrega do pedido foi cadastrado com sucesso!");
+        return ResponseEntity.ok(pedidoService.atualizarEntregaDoPedido(id, dto));
     }
 }

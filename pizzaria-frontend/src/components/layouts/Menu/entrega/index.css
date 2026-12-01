@@ -1,0 +1,188 @@
+/* Para trocar o tom de verde, altere só estas variáveis */
+.entrega {
+    --entrega-borda: #d0d5dd;
+    --entrega-destaque: #15803d;
+    --entrega-destaque-escuro: #166534;
+    --entrega-fundo-selecionado: #ecfdf3;
+    --entrega-texto: #1f2937;
+    --entrega-texto-suave: #667085;
+    --entrega-erro: #b42318;
+
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 16px;
+    color: var(--entrega-texto);
+}
+
+/* Opções: retirar / entregar */
+.entrega-opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.entrega-opcao {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    text-align: left;
+    cursor: pointer;
+    color: var(--entrega-texto);
+    background: #fff;
+    border: 2px solid var(--entrega-borda);
+    border-radius: 10px;
+}
+
+.entrega-opcao:hover {
+    border-color: var(--entrega-destaque);
+}
+
+.entrega-opcao--selecionada {
+    border-color: var(--entrega-destaque);
+    background: var(--entrega-fundo-selecionado);
+}
+
+.entrega-opcao-descricao {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--entrega-texto-suave);
+}
+
+/* Bolinha de seleção (radio visual) */
+.entrega-marcador {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--entrega-borda);
+    border-radius: 50%;
+}
+
+.entrega-marcador--ativo {
+    border-color: var(--entrega-destaque);
+}
+
+.entrega-marcador--ativo::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--entrega-destaque);
+}
+
+/* Retirada */
+.entrega-caixa-retirada {
+    margin-top: 24px;
+    padding: 16px;
+    border-radius: 10px;
+    background: var(--entrega-fundo-selecionado);
+    border: 1px solid rgba(21, 128, 61, 0.2);
+}
+
+.entrega-caixa-retirada-endereco {
+    margin-top: 4px;
+}
+
+/* Formulário de entrega */
+.entrega-formulario {
+    margin-top: 24px;
+    display: grid;
+    gap: 12px;
+}
+
+.entrega-linha {
+    display: flex;
+    gap: 12px;
+}
+
+.entrega-campo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.entrega-campo--2 {
+    flex: 2;
+}
+
+.entrega-campo--3 {
+    flex: 3;
+}
+
+.entrega-rotulo {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.entrega-input {
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 1px solid var(--entrega-borda);
+    border-radius: 8px;
+}
+
+.entrega-input:focus {
+    border-color: var(--entrega-destaque);
+}
+
+.entrega-input--erro {
+    border-color: var(--entrega-erro);
+}
+
+.entrega-erro {
+    font-size: 13px;
+    color: var(--entrega-erro);
+}
+
+.entrega-ajuda {
+    font-size: 13px;
+    color: var(--entrega-texto-suave);
+}
+
+/* Botão de avançar */
+.entrega-botao {
+    margin-top: 24px;
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--entrega-destaque);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.entrega-botao:hover:not(:disabled) {
+    background: var(--entrega-destaque-escuro);
+}
+
+.entrega-botao:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.entrega-opcao:focus-visible,
+.entrega-input:focus-visible,
+.entrega-botao:focus-visible {
+    outline: 3px solid rgba(21, 128, 61, 0.35);
+    outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+    .entrega-linha {
+        flex-direction: column;
+    }
+
+    .entrega-linha .entrega-campo {
+        flex: none;
+    }
+}

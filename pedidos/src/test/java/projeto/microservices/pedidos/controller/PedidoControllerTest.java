@@ -18,10 +18,7 @@ import projeto.microservices.pedidos.client.representation.ClienteRepresentation
 import projeto.microservices.pedidos.client.representation.PizzaRepresentation;
 import projeto.microservices.pedidos.configs.SecurityConfig;
 import projeto.microservices.pedidos.controller.dto.*;
-import projeto.microservices.pedidos.model.IngredientePizza;
-import projeto.microservices.pedidos.model.ItemPedido;
-import projeto.microservices.pedidos.model.Pedido;
-import projeto.microservices.pedidos.model.Pizza;
+import projeto.microservices.pedidos.model.*;
 import projeto.microservices.pedidos.model.enums.StatusPedido;
 import projeto.microservices.pedidos.model.enums.TamanhoPizza;
 import projeto.microservices.pedidos.model.enums.TipoProduto;
@@ -55,7 +52,9 @@ public class PedidoControllerTest {
     private ObjectMapper objectMapper;
     @MockitoBean
     private JwtDecoder jwtDecoder;
-
+    private Entrega entrega;
+    @Mock
+    private AtualizarEntregaPedidoDTO entregaPedidoDTO;
     @BeforeEach
     void setup() {
         PizzaDTO pizzaDTO = new PizzaDTO(
@@ -79,9 +78,34 @@ public class PedidoControllerTest {
         pizzaPedido.setTamanho(TamanhoPizza.GIGANTE);
 
         ItemPedido itemPedido = new ItemPedido(TipoProduto.PIZZA, pizzaPedido, 1);
-
+        entrega = new Entrega(
+                "14020-260",
+                "Rua Visconde de Inhaúma",
+                "487",
+                "Apto 21, Bloco C",
+                "",
+                "Centro",
+                "Ribeirão Preto",
+                "SP",
+                "São Paulo",
+                "Sudeste"
+        );
         pedido = new Pedido("idPedido", clienteRepresentation, List.of(itemPedido),
-                BigDecimal.valueOf(49.9), StatusPedido.PENDENTE);
+                BigDecimal.valueOf(49.9), StatusPedido.PENDENTE, entrega,null);
+
+        entregaPedidoDTO = new AtualizarEntregaPedidoDTO(
+                "ENTREGA",
+                "14020-260",
+                "Rua Visconde de Inhaúma",
+                "487",
+                "Apto 21, Bloco C",
+                "",
+                "Centro",
+                "Ribeirão Preto",
+                "SP",
+                "São Paulo",
+                "Sudeste"
+        );
     }
 
     @Nested
@@ -199,25 +223,43 @@ public class PedidoControllerTest {
 
     }
 
-    @Test
-    @DisplayName("Deve atualizar o status do pedido de um cliente quando o usuário logado for um admin")
-    public void deveAtualizarStatusDoPedidoDeUmCliente() throws Exception {
+    @Nested
+    public class AtualizarPedido
+    {
+        @Test
+        @DisplayName("Deve atualizar o status do pedido de um cliente quando o usuário logado for um admin")
+        public void deveAtualizarStatusDoPedidoDeUmCliente() throws Exception {
 
-        when(pedidoService.atualizarStatusDoPedido("idPedido", StatusPedido.PREPARANDO_ENVIO)).thenReturn(pedido);
+            when(pedidoService.atualizarStatusDoPedido("idPedido", StatusPedido.PREPARANDO_ENVIO)).thenReturn(pedido);
 
-        mockMvc.perform(patch("/pedidos/{id}/status", "idPedido")
-                        .with(jwt()
-                                .jwt(j -> j.claim("cpf", pedidoDTO.clienteCPF()))
-                                .authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))
-                        )
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(
-                                new AtualizarStatusPedidoDTO(StatusPedido.PREPARANDO_ENVIO)
-                        ))
-                )
-                .andExpect(status().isOk());
+            mockMvc.perform(patch("/pedidos/{id}/status", "idPedido")
+                            .with(jwt()
+                                    .jwt(j -> j.claim("cpf", pedidoDTO.clienteCPF()))
+                                    .authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))
+                            )
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(objectMapper.writeValueAsString(
+                                    new AtualizarStatusPedidoDTO(StatusPedido.PREPARANDO_ENVIO)
+                            ))
+                    )
+                    .andExpect(status().isOk());
+        }
+
+        @Test
+        @DisplayName("Deve atualizar o local de entrega do pedido")
+        public void deveAtualizarEntregaDoPedido() throws Exception {
+
+            when(pedidoService.atualizarEntregaDoPedido("idPedido", entregaPedidoDTO)).thenReturn(pedido);
+
+            mockMvc.perform(patch("/pedidos/entrega/{id}", "idPedido")
+                            .with(jwt()
+                                    .jwt(j -> j.claim("cpf", pedidoDTO.clienteCPF()))
+                                    .authorities(new SimpleGrantedAuthority("ROLE_CLIENTE"))
+                            )
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(objectMapper.writeValueAsString(pedido))
+                    )
+                    .andExpect(status().isOk());
+        }
     }
-
-
-
 }

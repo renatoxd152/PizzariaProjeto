@@ -2,6 +2,7 @@ import {httpClientPedidos} from "../http";
 import type {Pedido} from "../models/Pedido.ts";
 import type {AxiosResponse} from "axios";
 import type {PedidoResponse, StatusPedido} from "../models/PedidoResponse.ts";
+import type {AtualizarEntregaPedido} from "../models/AtualizarEntregaPedido.ts";
 
 const resourceURL = "/pedidos";
 
@@ -36,5 +37,10 @@ export const usePedidoService = () => {
         return response.data;
     };
 
-    return { salvar, listar, listarPedidosDoCliente,listarPedidoPorId,atualizarStatusDoPedido};
+    const atualizarEntregaDoPedido = async (id: string, entregaPedido: AtualizarEntregaPedido): Promise<Pedido> => {
+        const response = await httpClientPedidos.patch<Pedido>(`${resourceURL}/entrega/${id}`, entregaPedido);
+        return response.data;
+    };
+
+    return { salvar, listar, listarPedidosDoCliente,listarPedidoPorId,atualizarStatusDoPedido, atualizarEntregaDoPedido};
 }

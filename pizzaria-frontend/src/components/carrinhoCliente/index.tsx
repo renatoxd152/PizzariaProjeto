@@ -39,7 +39,7 @@ export const CarrinhoCliente: React.FC = () =>
             };
             const pedidoSalvo =  await salvar(pedido);
             limparCarrinho();
-            navigate(`/checkout/${pedidoSalvo.id}`);
+            navigate(`/entrega/${pedidoSalvo.id}`);
         } catch (e) {
             setErro("Não foi possível finalizar o pedido. Tente novamente.");
         } finally {

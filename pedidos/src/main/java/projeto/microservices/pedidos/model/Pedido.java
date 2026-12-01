@@ -6,6 +6,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import projeto.microservices.pedidos.client.representation.ClienteRepresentation;
 import projeto.microservices.pedidos.client.representation.PizzaRepresentation;
 import projeto.microservices.pedidos.model.enums.StatusPedido;
+import projeto.microservices.pedidos.model.enums.TipoEntrega;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -22,4 +23,6 @@ public class Pedido {
     private List<ItemPedido> itens;
     private BigDecimal total;
     private StatusPedido statusPedido;
+    private Entrega entrega;
+    private TipoEntrega tipoEntrega;
 }
