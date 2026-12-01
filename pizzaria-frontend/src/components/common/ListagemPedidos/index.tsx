@@ -61,7 +61,7 @@ export const MenuListagemPedidos: React.FC<MenuListagemPedidosProps> = ({
     const [cancelando, setCancelando] = useState(false);
     const [confirmando, setConfirmando] = useState(false);
     const [erroCancelar, setErroCancelar] = useState<string | null>(null);
-
+    console.log("PEDIDOS:", pedidos)
     const pedidosAtuais = useMemo(
         () =>
             pedidos.map((p) => ({
@@ -193,6 +193,8 @@ export const MenuListagemPedidos: React.FC<MenuListagemPedidosProps> = ({
                             </header>
 
                             <ul className="pd-itens">
+                                <span>Nome do cliente: {pedido.clienteRepresentation.nome}</span>
+                                <span>CPF: {pedido.clienteRepresentation.cpf}</span>
                                 {pedido.itens.map((item, i) => (
                                     <li key={i} className="pd-item">
                                         <span className="pd-qtd">{item.quantidade}×</span>
