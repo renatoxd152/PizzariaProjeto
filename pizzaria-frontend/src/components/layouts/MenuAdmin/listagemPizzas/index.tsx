@@ -1,6 +1,6 @@
 import * as React from "react";
 import { itensMenuAdmin } from "../../../config/MenuAdmin.ts";
-import { MenuInicial } from "../../Menu/LayoutMenu.tsx";
+import { MenuInicial } from "../../Menu/principal/LayoutMenu.tsx";
 import { useCadastroPizzaService } from "../../../../services/cadastro.pizzas.service.ts";
 import styles from "./index.module.css"
 

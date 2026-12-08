@@ -1,6 +1,6 @@
 import * as React from "react";
 import {useEffect, useState} from "react";
-import { MenuInicial } from "../Menu/LayoutMenu.tsx";
+import { MenuInicial } from "../Menu/principal/LayoutMenu.tsx";
 import {usePedidoService} from "../../../services/pedidos.service.ts";
 import type {PedidoResponse} from "../../../models/PedidoResponse.ts";
 import {MenuListagemPedidos} from "../../common/ListagemPedidos";

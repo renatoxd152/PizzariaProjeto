@@ -1,7 +1,7 @@
 import * as React from "react";
 import {useEffect, useState} from "react";
 import {useNavigate, useParams} from "react-router";
-import {MenuInicial} from "../LayoutMenu.tsx";
+import {MenuInicial} from "../principal/LayoutMenu.tsx";
 import {itensMenu} from "../../../config/MenuCliente.ts";
 import {type DadosPagamento, FormaPagamento} from "./FormaPagamento.tsx";
 import {usePagamentoService} from "../../../../services/pagamentos.service.ts";

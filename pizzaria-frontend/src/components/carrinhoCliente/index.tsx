@@ -1,6 +1,6 @@
 import * as React from "react";
 import {useNavigate} from "react-router";
-import {MenuInicial} from "../layouts/Menu/LayoutMenu.tsx";
+import {MenuInicial} from "../layouts/Menu/principal/LayoutMenu.tsx";
 import {useCarrinho} from "../../contexts/CarrinhoContext.tsx";
 import {itensMenu} from "../config/MenuCliente.ts";
 import {useState} from "react";

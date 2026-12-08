@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useState } from "react";
-import { MenuInicial } from "../LayoutMenu";
+import { MenuInicial } from "../principal/LayoutMenu.tsx";
 import { itensMenu } from "../../../config/MenuCliente.ts";
 import "./index.css";
 import {useApiCEP} from "../../../../services/cep.service.ts";

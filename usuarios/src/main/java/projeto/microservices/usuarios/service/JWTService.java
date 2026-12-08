@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
+import projeto.microservices.usuarios.model.Usuario;
 
 import javax.crypto.SecretKey;
 import java.util.Date;
@@ -25,12 +26,8 @@ public class JWTService {
     @Value("${security.jwt.expiration-ms}")
     private long jwtExpiration;
 
-    public String generateToken(UserDetails userDetails) {
-        return generateToken(new HashMap<>(), userDetails);
-    }
-
-    public String generateToken(Map<String, Object> extraClaims, UserDetails userDetails) {
-        return buildToken(extraClaims, userDetails, jwtExpiration);
+    public String generateToken(Map<String, Object> extraClaims, Usuario usuario) {
+        return buildToken(extraClaims, usuario, jwtExpiration);
     }
 
     public long getExpirationTime() {
@@ -39,13 +36,15 @@ public class JWTService {
 
     private String buildToken(
             Map<String, Object> extraClaims,
-            UserDetails userDetails,
+            Usuario usuario,
             long expiration
     ) {
+        UserDetails userDetails = usuario;
         return Jwts
                 .builder()
                 .setClaims(extraClaims)
                 .setSubject(userDetails.getUsername())
+                .claim("name", usuario.getNome())
                 .claim("role", userDetails.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList())
                 .setIssuedAt(new Date(System.currentTimeMillis()))
                 .setExpiration(new Date(System.currentTimeMillis() + expiration))

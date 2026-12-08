@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useState } from "react";
-import { MenuInicial } from "../Menu/LayoutMenu.tsx";
+import { MenuInicial } from "../Menu/principal/LayoutMenu.tsx";
 import { itensMenuAdmin } from "../../config/MenuAdmin.ts";
 import "./index.css"
 import {type PizzaRequest, TamanhoPizza} from "../../../models/Pizza/Pizza.ts";

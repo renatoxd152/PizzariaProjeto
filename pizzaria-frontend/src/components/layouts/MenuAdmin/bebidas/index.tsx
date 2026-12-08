@@ -1,6 +1,6 @@
 import * as React from "react";
 import {itensMenuAdmin} from "../../../config/MenuAdmin.ts";
-import {MenuInicial} from "../../Menu/LayoutMenu.tsx";
+import {MenuInicial} from "../../Menu/principal/LayoutMenu.tsx";
 import {CadastroBebidasAdmin} from "./CadastroBebidas.tsx";
 
 export const MenuBebidasAdmin: React.FC = () => {

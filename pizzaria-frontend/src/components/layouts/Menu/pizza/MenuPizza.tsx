@@ -1,7 +1,7 @@
 import * as React from "react";
 import {useEffect, useMemo, useState} from "react";
 import {useNavigate} from "react-router";
-import {MenuInicial} from "../LayoutMenu.tsx";
+import {MenuInicial} from "../principal/LayoutMenu.tsx";
 import {PizzaItem} from "../../../pizzas/PizzaItem.tsx";
 import type {Pizza} from "../../../../models/Pizza/Pizza.ts";
 import {useCarrinho} from "../../../../contexts/CarrinhoContext.tsx";
