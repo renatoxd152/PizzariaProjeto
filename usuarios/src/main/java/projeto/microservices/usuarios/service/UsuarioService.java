@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import projeto.microservices.usuarios.client.PedidoClient;
 import projeto.microservices.usuarios.client.representation.PedidoRepresentation;
+import projeto.microservices.usuarios.controller.dto.AtualizarSenhaDTO;
 import projeto.microservices.usuarios.controller.dto.UsuarioLoginDTO;
 import projeto.microservices.usuarios.exception.UsuarioException;
 import projeto.microservices.usuarios.model.Usuario;
@@ -75,5 +76,13 @@ public class UsuarioService {
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(usuarioLoginDTO.cpf(),usuarioLoginDTO.senha()));
 
         return usuarioRepository.findByCpf(usuarioLoginDTO.cpf()).orElseThrow();
+    }
+
+    public Usuario atualizarSenhaUsuario(AtualizarSenhaDTO atualizarSenhaDTO, String cpf) {
+        Usuario usuarioEncontrado = usuarioRepository.findByCpf(cpf)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Esse usuario não existe!"));
+        usuarioEncontrado.setSenha(passwordEncoder.encode(atualizarSenhaDTO.senha()));
+
+        return usuarioRepository.save(usuarioEncontrado);
     }
 }

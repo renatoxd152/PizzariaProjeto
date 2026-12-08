@@ -15,6 +15,7 @@ import projeto.microservices.usuarios.client.PedidoClient;
 import projeto.microservices.usuarios.client.enums.StatusPedido;
 import projeto.microservices.usuarios.client.representation.PedidoRepresentation;
 import projeto.microservices.usuarios.client.representation.PizzaRepresentation;
+import projeto.microservices.usuarios.controller.dto.AtualizarSenhaDTO;
 import projeto.microservices.usuarios.exception.UsuarioException;
 import projeto.microservices.usuarios.model.Usuario;
 import projeto.microservices.usuarios.repository.UsuarioRepository;
@@ -52,6 +53,8 @@ public class UsuarioServiceTest {
     @Mock
     private PasswordEncoder passwordEncoder;
 
+    private AtualizarSenhaDTO atualizarSenhaDTO;
+
     @BeforeEach
     void setup()
     {
@@ -70,6 +73,7 @@ public class UsuarioServiceTest {
                 StatusPedido.PENDENTE,
                 BigDecimal.valueOf(49.9),
                 List.of(pizzaRepresentation)));
+        atualizarSenhaDTO = new AtualizarSenhaDTO("47613163121", "@teste123");
     }
 
     @Nested
@@ -204,6 +208,27 @@ public class UsuarioServiceTest {
             );
 
             assertEquals(HttpStatus.NOT_FOUND, exception.getStatusCode());
+        }
+
+        @Test
+        @DisplayName("Deve atualizar a senha do usuário")
+        public void deveAtualizarASenhaDoUsuario() {
+            when(usuarioRepository.findByCpf("47613163121"))
+                    .thenReturn(Optional.of(usuario));
+
+            when(passwordEncoder.encode(atualizarSenhaDTO.senha()))
+                    .thenReturn("senhaCriptografada");
+
+            when(usuarioRepository.save(usuario))
+                    .thenReturn(usuario);
+
+            Usuario usuarioAlterado = usuarioService.atualizarSenhaUsuario(
+                    atualizarSenhaDTO, "47613163121"
+            );
+
+            assertEquals("senhaCriptografada", usuarioAlterado.getSenha());
+
+            verify(usuarioRepository).save(usuario);
         }
 
     }

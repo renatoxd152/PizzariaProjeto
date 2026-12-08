@@ -16,6 +16,7 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import projeto.microservices.usuarios.client.enums.StatusPedido;
 import projeto.microservices.usuarios.client.representation.PedidoRepresentation;
 import projeto.microservices.usuarios.client.representation.PizzaRepresentation;
+import projeto.microservices.usuarios.controller.dto.AtualizarSenhaDTO;
 import projeto.microservices.usuarios.controller.dto.UsuarioDTO;
 import projeto.microservices.usuarios.controller.mapper.UsuarioMapper;
 import projeto.microservices.usuarios.model.Usuario;
@@ -26,6 +27,9 @@ import tools.jackson.databind.ObjectMapper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -58,6 +62,7 @@ public class UsuarioControllerTest {
     private List<PedidoRepresentation> listaPedidos;
     @MockitoBean
     private UserDetailsService userDetailsService;
+    private AtualizarSenhaDTO atualizarSenhaDTO;
     @BeforeEach
     void setup()
     {
@@ -71,7 +76,7 @@ public class UsuarioControllerTest {
         usuario.setId("id");
         usuario.setSenha("123456");
         usuario.setUsuarioRole(UsuarioRole.CLIENTE);
-        usuario.setCpf("4123123123");
+
         pizzaRepresentation = new PizzaRepresentation("Frango com Catupiry", BigDecimal.valueOf(49.9),"id");
 
         pedidoRepresentation = new PedidoRepresentation("idPedido",
@@ -80,6 +85,8 @@ public class UsuarioControllerTest {
                 List.of(pizzaRepresentation));
 
         this.listaPedidos = List.of(pedidoRepresentation);
+
+        atualizarSenhaDTO = new AtualizarSenhaDTO("46413164212","@teste123");
     }
 
     @Nested
@@ -250,6 +257,25 @@ public class UsuarioControllerTest {
                     .andExpect(jsonPath("$.usuarioRole").value(usuario.getUsuarioRole().toString()));
 
             verify(usuarioService).atualizarUsuario(usuario.getCpf(), usuarioAtualizado);
+        }
+        @Test
+        @DisplayName("Deve atualizar a senha de um usuario")
+        public void deveAtualizarASenhaDeUmUsuario() throws Exception {
+            when(usuarioService.atualizarSenhaUsuario(atualizarSenhaDTO, usuario.getCpf()))
+                    .thenReturn(usuario);
+
+            mockMvc.perform(put("/usuarios/{cpf}/senha", usuario.getCpf())
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(objectMapper.writeValueAsString(atualizarSenhaDTO)))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.nome").value(usuario.getNome()))
+                    .andExpect(jsonPath("$.email").value(usuario.getEmail()))
+                    .andExpect(jsonPath("$.cpf").value(usuario.getCpf()))
+                    .andExpect(jsonPath("$.telefone").value(usuario.getTelefone()))
+                    .andExpect(jsonPath("$.senha").doesNotExist())
+                    .andExpect(jsonPath("$.usuarioRole").value(usuario.getUsuarioRole().toString()));
+
+            verify(usuarioService).atualizarSenhaUsuario(atualizarSenhaDTO, usuario.getCpf());
         }
     }
 }

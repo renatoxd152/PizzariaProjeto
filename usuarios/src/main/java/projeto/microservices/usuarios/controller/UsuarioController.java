@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import projeto.microservices.usuarios.client.representation.PedidoRepresentation;
+import projeto.microservices.usuarios.controller.dto.AtualizarSenhaDTO;
 import projeto.microservices.usuarios.controller.dto.UsuarioDTO;
 import projeto.microservices.usuarios.controller.dto.UsuarioLoginDTO;
 import projeto.microservices.usuarios.controller.mapper.UsuarioMapper;
@@ -111,6 +112,13 @@ public class UsuarioController {
         LoginResponse loginResponse = new LoginResponse(token,jwtService.getExpirationTime());
 
         return ResponseEntity.ok(loginResponse);
+    }
+
+    @Operation(summary = "Atualizar senha do usuário")
+    @PutMapping("/{cpf}/senha")
+    public ResponseEntity<Usuario> atualizarSenhaUsuario(@PathVariable("cpf") String cpf, @RequestBody AtualizarSenhaDTO atualizarSenhaDTO)
+    {
+        return ResponseEntity.ok(usuarioService.atualizarSenhaUsuario(atualizarSenhaDTO, cpf));
     }
 
 
