@@ -3,9 +3,9 @@ import { useId, useMemo, useState } from "react";
 import { User, KeyRound, LogOut, UserCircle, X } from "lucide-react";
 import { decodificarToken } from "../../../../utils/jwt.ts";
 import "./perfil.css";
+import {useUsuarioService} from "../../../../services/usuario.service.ts";
 
 interface MenuPerfilProps {
-    onTrocarSenha?: (senhaAtual: string, novaSenha: string) => Promise<void>;
     onMeusDados?: () => void;
     onSair?: () => void;
 }
@@ -19,32 +19,29 @@ const lerUsuario = () => {
     if (!token) return { nome: "", primeiroNome: "" };
 
     const dados: any = decodificarToken(token);
-    console.log("DADOS:", dados)
-    const bruto: string = String(dados?.name ?? dados?.sub ?? "");
-    const ehNumero = /^\d+$/.test(bruto);
+    const nome: string = String(dados?.name ?? "");
 
     return {
-        nome: ehNumero ? "" : bruto,
-        primeiroNome: ehNumero ? "" : bruto.split(" ")[0],
+        nome,
+        primeiroNome: nome.split(" ")[0],
     };
 };
 
-export const MenuPerfil: React.FC<MenuPerfilProps> = ({
-                                                          onTrocarSenha,
-                                                          onMeusDados,
-                                                          onSair,
-                                                      }) => {
+export const MenuPerfil: React.FC<MenuPerfilProps> = ({onMeusDados, onSair}) => {
     const [aberto, setAberto] = useState(false);
     const [modalSenha, setModalSenha] = useState(false);
     const [senhaAtual, setSenhaAtual] = useState("");
     const [novaSenha, setNovaSenha] = useState("");
     const [salvando, setSalvando] = useState(false);
     const [mensagem, setMensagem] = useState<Mensagem | null>(null);
-
     const idSenhaAtual = useId();
     const idNovaSenha = useId();
-
+    const {trocarSenha} = useUsuarioService();
+    const token = localStorage.getItem("token");
+    const cpfCliente = token ? decodificarToken(token)?.sub : undefined;
     const { nome, primeiroNome } = useMemo(lerUsuario, []);
+
+    console.log("NOME:", nome)
 
     const fecharMenu = () => setAberto(false);
 
@@ -95,7 +92,14 @@ export const MenuPerfil: React.FC<MenuPerfilProps> = ({
         setSalvando(true);
         setMensagem(null);
         try {
-            await onTrocarSenha?.(senhaAtual, novaSenha);
+            if (!cpfCliente) {
+                setMensagem({
+                    tipo: "erro",
+                    texto: "Não foi possível identificar o CPF do usuário."
+                });
+                return;
+            }
+            await trocarSenha(novaSenha, cpfCliente);
             setMensagem({ tipo: "ok", texto: "Senha alterada com sucesso!" });
             setSenhaAtual("");
             setNovaSenha("");

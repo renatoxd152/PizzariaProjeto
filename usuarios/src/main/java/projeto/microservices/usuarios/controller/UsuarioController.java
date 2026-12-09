@@ -115,7 +115,7 @@ public class UsuarioController {
     }
 
     @Operation(summary = "Atualizar senha do usuário")
-    @PutMapping("/{cpf}/senha")
+    @PatchMapping("/{cpf}/senha")
     public ResponseEntity<Usuario> atualizarSenhaUsuario(@PathVariable("cpf") String cpf, @RequestBody AtualizarSenhaDTO atualizarSenhaDTO)
     {
         return ResponseEntity.ok(usuarioService.atualizarSenhaUsuario(atualizarSenhaDTO, cpf));

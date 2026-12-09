@@ -23,5 +23,13 @@ export const useUsuarioService = () => {
         return response.data;
     };
 
-    return { salvar, login };
+    const trocarSenha = async (senha:string, cpf: string): Promise<Usuario> =>
+    {
+        const response = await httpClientUsuario.patch<Usuario>(
+          `${resourceURL}/${cpf}/senha`, {senha, cpf}
+        );
+        return response.data;
+    }
+
+    return { salvar, login, trocarSenha};
 };
