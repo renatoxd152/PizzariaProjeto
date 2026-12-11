@@ -19,10 +19,7 @@ import projeto.microservices.pedidos.client.representation.PizzaRepresentation;
 import projeto.microservices.pedidos.configs.SecurityConfig;
 import projeto.microservices.pedidos.controller.dto.*;
 import projeto.microservices.pedidos.model.*;
-import projeto.microservices.pedidos.model.enums.StatusPedido;
-import projeto.microservices.pedidos.model.enums.TamanhoPizza;
-import projeto.microservices.pedidos.model.enums.TipoProduto;
-import projeto.microservices.pedidos.model.enums.UnidadeMedida;
+import projeto.microservices.pedidos.model.enums.*;
 import projeto.microservices.pedidos.service.PedidoService;
 import tools.jackson.databind.ObjectMapper;
 import java.math.BigDecimal;
@@ -90,8 +87,18 @@ public class PedidoControllerTest {
                 "São Paulo",
                 "Sudeste"
         );
-        pedido = new Pedido("idPedido", clienteRepresentation, List.of(itemPedido),
-                BigDecimal.valueOf(49.9), StatusPedido.PENDENTE, entrega,null);
+
+        pedido = new Pedido(
+                "idPedido",
+                clienteRepresentation,
+                List.of(itemPedido),
+                BigDecimal.valueOf(49.9),
+                StatusPedido.PENDENTE,
+                entrega,
+                TipoEntrega.ENTREGA,
+                null,
+                null
+        );
 
         entregaPedidoDTO = new AtualizarEntregaPedidoDTO(
                 "ENTREGA",

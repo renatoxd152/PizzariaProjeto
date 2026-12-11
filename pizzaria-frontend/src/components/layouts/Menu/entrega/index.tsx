@@ -3,7 +3,6 @@ import { useState } from "react";
 import { MenuInicial } from "../principal/LayoutMenu.tsx";
 import { itensMenu } from "../../../config/MenuCliente.ts";
 import "./index.css";
-import {useApiCEP} from "../../../../services/cep.service.ts";
 import {usePedidoService} from "../../../../services/pedidos.service.ts";
 import type {AtualizarEntregaPedido} from "../../../../models/AtualizarEntregaPedido.ts";
 import {useNavigate, useParams} from "react-router";
@@ -47,8 +46,7 @@ export const MenuEntrega: React.FC = () => {
     const [endereco, setEndereco] = useState<Endereco>(enderecoVazio);
     const [erros, setErros] = useState<Partial<Record<keyof Endereco, string>>>({});
     const [buscandoCep, setBuscandoCep] = useState(false);
-    const { listarLocalPorCEP } = useApiCEP();
-    const {atualizarEntregaDoPedido} = usePedidoService();
+    const {atualizarEntregaDoPedido,listarEnderecoPorCEP} = usePedidoService();
     const [salvandoEntrega, setSalvandoEntrega] = useState(false);
     const [erroEntrega, setErroEntrega] = useState("");
     const { id } = useParams<{ id: string }>();
@@ -66,7 +64,7 @@ export const MenuEntrega: React.FC = () => {
 
         setBuscandoCep(true);
         try {
-            const dados = await listarLocalPorCEP(numeros);
+            const dados = await listarEnderecoPorCEP(numeros);
 
             setEndereco((atual) => ({
                 ...atual,

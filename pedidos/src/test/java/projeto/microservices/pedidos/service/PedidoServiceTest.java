@@ -21,6 +21,7 @@ import projeto.microservices.pedidos.repository.PedidoRepository;
 
 import java.awt.event.ItemEvent;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -76,6 +77,18 @@ public class PedidoServiceTest {
                 "São Paulo",
                 "Sudeste"
         );
+        entrega = new Entrega(
+                "14020-260",
+                "Rua Visconde de Inhaúma",
+                "487",
+                "Apto 21, Bloco C",
+                "",
+                "Centro",
+                "Ribeirão Preto",
+                "SP",
+                "São Paulo",
+                "Sudeste"
+        );
         PizzaDTO pizzaDTO = new PizzaDTO(
                 "idpizza", "Frango com Catupiry", BigDecimal.valueOf(49.9), TamanhoPizza.GIGANTE,
                 List.of(new IngredienteDTO(UUID.randomUUID().toString(), "Mussarela", 250, "GRAMAS")));
@@ -97,20 +110,11 @@ public class PedidoServiceTest {
         pedido.setStatusPedido(StatusPedido.PENDENTE);
         pedido.setTotal(BigDecimal.valueOf(49.9));
         pedido.setItens(List.of(itemPedido));
-
+        pedido.setEntrega(entrega);
+        pedido.setTipoEntrega(TipoEntrega.ENTREGA);
+        pedido.setCriadoEm(Instant.parse("2026-12-11T15:30:45Z"));
+        pedido.setAtualizadoEm(Instant.parse("2026-12-11T15:30:45Z"));
         pedidos = List.of(pedido);
-        entrega = new Entrega(
-                "14020-260",
-                "Rua Visconde de Inhaúma",
-                "487",
-                "Apto 21, Bloco C",
-                "",
-                "Centro",
-                "Ribeirão Preto",
-                "SP",
-                "São Paulo",
-                "Sudeste"
-        );
     }
 
     @Nested
@@ -125,7 +129,6 @@ public class PedidoServiceTest {
             when(clienteClient.obterDadosDoCliente("47416316312")).thenReturn(clienteResponse);
             when(pedidoRepository.save(any(Pedido.class))).thenReturn(pedido);
             Pedido resultado = pedidoService.adicionarPedido(pedidoDTO);
-
             assertEquals(pedido,resultado);
             verify(clienteClient).obterDadosDoCliente("47416316312");
             verify(pedidoRepository).save(any(Pedido.class));

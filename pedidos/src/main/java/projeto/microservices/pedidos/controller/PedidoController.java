@@ -13,9 +13,11 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import projeto.microservices.pedidos.controller.dto.AtualizarEntregaPedidoDTO;
 import projeto.microservices.pedidos.controller.dto.AtualizarStatusPedidoDTO;
+import projeto.microservices.pedidos.controller.dto.EnderecoViaCep;
 import projeto.microservices.pedidos.controller.dto.PedidoDTO;
 import projeto.microservices.pedidos.controller.mapper.EntregaMapper;
 import projeto.microservices.pedidos.model.Pedido;
+import projeto.microservices.pedidos.service.CepService;
 import projeto.microservices.pedidos.service.PedidoService;
 
 import java.util.List;
@@ -27,15 +29,20 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class PedidoController {
     private final PedidoService pedidoService;
+    private final CepService cepService;
     @Operation(summary = "Cadastrar pedido")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Pedido criado com sucesso"),
             @ApiResponse(responseCode = "400", description = "Dados inválidos")
     })
     @PostMapping
-    public ResponseEntity<Pedido> criarPedido(@RequestBody PedidoDTO pedidoDTO, @AuthenticationPrincipal Jwt jwt)
-    {
+    public ResponseEntity<Pedido> criarPedido(@RequestBody PedidoDTO pedidoDTO, @AuthenticationPrincipal Jwt jwt) {
+        log.info("Recebida requisição para criar pedido do cliente {}", pedidoDTO.clienteCPF());
         Pedido pedido = pedidoService.adicionarPedido(pedidoDTO);
+
+        log.info("Pedido criado com sucesso. id={}, total={}, status={}, criadoEm={}",
+                pedido.getId(), pedido.getTotal(), pedido.getStatusPedido(), pedido.getCriadoEm());
+
         return ResponseEntity.ok(pedido);
     }
     @Operation(summary = "Listar todas as pizzas")
@@ -73,5 +80,10 @@ public class PedidoController {
     {
         log.info("A entrega do pedido foi cadastrado com sucesso!");
         return ResponseEntity.ok(pedidoService.atualizarEntregaDoPedido(id, dto));
+    }
+
+    @GetMapping("cep/{cep}")
+    public ResponseEntity<EnderecoViaCep> buscarCep(@PathVariable String cep) {
+        return ResponseEntity.ok(cepService.buscarPorCep(cep));
     }
 }

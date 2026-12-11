@@ -3,6 +3,7 @@ import type {Pedido} from "../models/Pedido.ts";
 import type {AxiosResponse} from "axios";
 import type {PedidoResponse, StatusPedido} from "../models/PedidoResponse.ts";
 import type {AtualizarEntregaPedido} from "../models/AtualizarEntregaPedido.ts";
+import type {EnderecoViaCep} from "../models/EnderecoCEP.ts";
 
 const resourceURL = "/pedidos";
 
@@ -42,5 +43,12 @@ export const usePedidoService = () => {
         return response.data;
     };
 
-    return { salvar, listar, listarPedidosDoCliente,listarPedidoPorId,atualizarStatusDoPedido, atualizarEntregaDoPedido};
+    const listarEnderecoPorCEP = async (cep: string): Promise<EnderecoViaCep> => {
+        const response: AxiosResponse<EnderecoViaCep> = await httpClientPedidos.get(
+            `${resourceURL}/cep/${cep}`
+        );
+        return response.data;
+    };
+
+    return { salvar, listar, listarPedidosDoCliente,listarPedidoPorId,atualizarStatusDoPedido, atualizarEntregaDoPedido,listarEnderecoPorCEP};
 }

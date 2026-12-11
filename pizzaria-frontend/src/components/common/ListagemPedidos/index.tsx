@@ -61,7 +61,7 @@ export const MenuListagemPedidos: React.FC<MenuListagemPedidosProps> = ({
     const [cancelando, setCancelando] = useState(false);
     const [confirmando, setConfirmando] = useState(false);
     const [erroCancelar, setErroCancelar] = useState<string | null>(null);
-    console.log("PEDIDOS:", pedidos)
+
     const pedidosAtuais = useMemo(
         () =>
             pedidos.map((p) => ({
@@ -84,6 +84,8 @@ export const MenuListagemPedidos: React.FC<MenuListagemPedidosProps> = ({
             ? pedidosAtuais
             : pedidosAtuais.filter((p) => p.statusPedido === filtro);
 
+    console.log("PEDIDOS FILTRADOS:", pedidosFiltrados)
+
     const todasOpcoes: { valor: Filtro; rotulo: string }[] = [
         { valor: "TODOS", rotulo: "Todos" },
         ...(Object.keys(status) as StatusPedido[]).map((s) => ({
@@ -104,6 +106,14 @@ export const MenuListagemPedidos: React.FC<MenuListagemPedidosProps> = ({
 
     const pedidoAberto = pedidosAtuais.find((p) => p.id === selecionado) ?? null;
 
+    const dataHora = (iso: string) =>
+        new Date(iso).toLocaleString("pt-BR", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+        });
     const alterarStatus = async (idPedido: string, novoStatus: StatusPedido) => {
         if (onAlterarStatus) {
             await onAlterarStatus(idPedido, novoStatus);
@@ -188,6 +198,7 @@ export const MenuListagemPedidos: React.FC<MenuListagemPedidosProps> = ({
                             <header className="pd-topo">
                                 <div className="pd-cliente">
                                     <h3 className="pd-nome">Pedido #{pedido.id.slice(-6)}</h3>
+                                    <small className="pd-data">{dataHora(pedido.criadoEm)}</small>
                                 </div>
                                 <span className="pd-status">{s.rotulo}</span>
                             </header>

@@ -50,4 +50,5 @@ export interface PedidoResponse {
     itens: ItemPedidoResponse[];
     total: number;
     statusPedido: StatusPedido;
+    criadoEm: string;
 }
